@@ -40,7 +40,7 @@ final case class ProtosProject(
           else s"${module.revision}-${buildNumber}"
         },
         crossScalaVersions := List(Scala212, Scala213, Scala3),
-        Compile / PB.protocVersion := protocVersion(scalapbMajorMinor),
+        PB.protocVersion := protocVersion(scalapbMajorMinor),
         versionTag := s"${basePackageName}/${module.revision}-${buildNumber}",
         libraryDependencies ++= (if (grpc)
                                    Seq(

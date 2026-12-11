@@ -1,4 +1,4 @@
-addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.0.8")
+addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0-RC3")
 
 addSbtPlugin("com.github.sbt" % "sbt-ci-release" % "1.12.1")
 

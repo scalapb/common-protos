@@ -23,7 +23,7 @@ libraryDependencies ++= Seq(
 
 libraryDependencies += "org.scalameta" %% "munit" % "1.2.0" % Test
 
-Compile / PB.protocVersion := versions.getProperty(s"protoc.$scalapbLine")
+PB.protocVersion := versions.getProperty(s"protoc.$scalapbLine")
 // Deliberately differ from the library's options. The packaged options must
 // preserve the names and features of imported, already compiled messages.
 Compile / PB.targets := Seq(

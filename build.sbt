@@ -21,7 +21,7 @@ def commonProtos =
     "com.google.api.grpc" % "proto-google-common-protos" % "2.78.0",
     grpc = true,
     protoPackage = "google",
-    buildNumber = 1
+    buildNumber = 2
   )
 lazy val commonProtos11 = commonProtos.scalapb11
 lazy val commonProtos1 = commonProtos.scalapb1
@@ -30,7 +30,7 @@ val cloudPubSub = ProtosProject(
   "com.google.api.grpc" % "proto-google-cloud-pubsub-v1" % "1.157.0",
   grpc = true,
   protoPackage = "google",
-  buildNumber = 0
+  buildNumber = 1
 ).dependsOn(commonProtos)
 lazy val cloudPubSub11 = cloudPubSub.scalapb11
 lazy val cloudPubSub1 = cloudPubSub.scalapb1
@@ -39,7 +39,7 @@ val cloudDataproc = ProtosProject(
   "com.google.api.grpc" % "proto-google-cloud-dataproc-v1" % "4.96.0",
   grpc = true,
   protoPackage = "google",
-  buildNumber = 0
+  buildNumber = 1
 ).dependsOn(commonProtos)
 lazy val cloudDataproc11 = cloudDataproc.scalapb11
 lazy val cloudDataproc1 = cloudDataproc.scalapb1
@@ -49,7 +49,7 @@ val pgvProto = ProtosProject(
   grpc = false,
   protoPackage = "validate",
   packageName = Some("pgv-proto"),
-  buildNumber = 1
+  buildNumber = 2
 )
 lazy val pgvProto11 = pgvProto.scalapb11
 lazy val pgvProto1 = pgvProto.scalapb1
@@ -61,6 +61,8 @@ writeConsumerConfig := {
     "scala" -> scalaVersion.value,
     "scalapb.0.11" -> ProtosProject.ScalaPB11,
     "scalapb.1.0" -> ProtosProject.ScalaPB1,
+    "protoc.0.11" -> ProtosProject.protocVersion("0.11"),
+    "protoc.1.0" -> ProtosProject.protocVersion("1.0"),
     "proto-google-common-protos" -> (commonProtos11 / version).value,
     "proto-google-cloud-pubsub-v1" -> (cloudPubSub11 / version).value,
     "proto-google-cloud-dataproc-v1" -> (cloudDataproc11 / version).value,

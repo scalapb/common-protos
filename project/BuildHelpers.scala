@@ -40,7 +40,7 @@ final case class ProtosProject(
           else s"${module.revision}-${buildNumber}"
         },
         crossScalaVersions := List(Scala212, Scala213, Scala3),
-        Compile / PB.protocVersion := "3.25.8",
+        Compile / PB.protocVersion := protocVersion(scalapbMajorMinor),
         versionTag := s"${basePackageName}/${module.revision}-${buildNumber}",
         libraryDependencies ++= (if (grpc)
                                    Seq(
@@ -147,8 +147,10 @@ final case class ProtosProject(
 }
 
 object ProtosProject {
-  val ScalaPB11 = "0.11.21"
-  val ScalaPB1 = "1.0.0-alpha.6"
+  val ScalaPB11 = sys.props.getOrElse("scalapb.0.11.version", "0.11.22")
+  val ScalaPB1 = sys.props.getOrElse("scalapb.1.0.version", "1.0.0")
+  def protocVersion(line: String): String =
+    if (line == "0.11") "3.25.9" else "4.37.0"
   val Scala212 = "2.12.21"
   val Scala213 = "2.13.18"
   val Scala3 = "3.3.8"

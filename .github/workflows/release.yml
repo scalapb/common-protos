@@ -33,7 +33,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: sbt
+      - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
+        with:
+          scope: scala-${{ matrix.scala }}
       - uses: sbt/setup-sbt@6158cb0903b8ceeae04f830055f3155e1b6a5ad7 # v1
       - name: Formatting and release-script checks
         if: matrix.scala == '2.13.18'
@@ -72,7 +74,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: sbt
+      - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
       - uses: sbt/setup-sbt@6158cb0903b8ceeae04f830055f3155e1b6a5ad7 # v1
       - name: Publish snapshots or the selected release
         env:
